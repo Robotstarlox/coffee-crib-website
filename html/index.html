@@ -1,8 +1,72 @@
-<html>  
-
-
-
-
-
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Coffee Crib — brewed with love, served with joy.">
+  <title>Coffee Crib | Cafe & Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght,SOFT@9,900,100&amp;family=Playfair+Display:wght@700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style/general.css">
+  <link rel="stylesheet" href="../style/index.css">
+</head>
+<body>
+  <header class="site-header" id="home">
+    <a class="brand" href="#home" aria-label="Coffee Crib home">
+      <span>COFFEE</span><span>CRIB</span><i aria-hidden="true"></i>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="primary-nav" aria-label="Primary navigation">
+      <a href="#home" aria-current="location">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#order">Order</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 class="visually-hidden" id="hero-title">Coffee Crib</h1>
+      <div class="hero-stage">
+        <div class="hero-wordmark" aria-hidden="true">
+          <div class="wordmark-row"><div class="wordmark-track"><span>COFFEE CRIB</span><span>COFFEE CRIB</span></div></div>
+          <div class="wordmark-row"><div class="wordmark-track"><span>COFFEE CRIB</span><span>COFFEE CRIB</span></div></div>
+          <div class="wordmark-row"><div class="wordmark-track"><span>COFFEE CRIB</span><span>COFFEE CRIB</span></div></div>
+        </div>
+        <img class="drink" src="../assets/iced-latte.webp" width="644" height="1150" alt="Coffee Crib iced latte with a yellow caf? label" fetchpriority="high">
+      </div>
+      <div class="hero-bottom">
+        <p>Brewed with love, served with joy</p>
+        <a class="button button-dark hero-order" href="#order"><span class="cup-icon" aria-hidden="true"><span></span></span>Order Now</a>
+      </div>
+    </section>
+    <section class="intro section-wrap" id="about">
+      <div><p class="section-kicker">WELCOME TO THE CRIB</p><h2>Your daily dose<br>of <em>good coffee.</em></h2></div>
+      <p class="intro-copy">A cozy corner for bold brews, good food, and even better company. Come as you are — stay for the comfort.</p>
+    </section>
+    <section class="menu-section section-wrap" id="menu">
+      <div class="section-heading"><div><p class="section-kicker">SOMETHING FOR EVERY MOOD</p><h2>Find your <em>favorite.</em></h2></div><button class="text-button" type="button" data-open-menu>View full menu <span>↗</span></button></div>
+      <div class="menu-grid">
+        <article class="menu-card featured-card"><span class="card-number">01</span><div class="card-art latte-art" aria-hidden="true">☕</div><h3>Iced Coffee</h3><p>Cool, creamy, and made for slow sips.</p></article>
+        <article class="menu-card"><span class="card-number">02</span><div class="card-art pastry-art" aria-hidden="true">◒</div><h3>Fresh Bakes</h3><p>Warm from the oven, every morning.</p></article>
+        <article class="menu-card"><span class="card-number">03</span><div class="card-art coffee-art" aria-hidden="true">✦</div><h3>Hot Brews</h3><p>Rich, comforting, and brewed just right.</p></article>
+      </div>
+    </section>
+    <section class="order-section" id="order"><div class="order-inner section-wrap"><p class="section-kicker">GOOD THINGS ARE WAITING</p><h2>Make it a <em>coffee</em><br>kind of day.</h2><p>Online ordering is currently unavailable.</p><button class="button button-light" type="button" data-open-menu>Browse drinks <span>↗</span></button></div></section>
+    <section class="faq section-wrap" id="faq">
+      <div><p class="section-kicker">CURIOSITY WELCOME</p><h2>Frequently<br><em>asked.</em></h2></div>
+      <div class="faq-list">
+        <details open><summary>Where can I find you? <span>+</span></summary><p>We are tucked into your favorite neighborhood, ready with a fresh cup. Check our socials for the latest location and opening hours.</p></details>
+        <details><summary>Do you offer dairy-free options? <span>+</span></summary><p>Yes! Ask our baristas about oat, soy, and almond milk alternatives.</p></details>
+        <details><summary>Can I order ahead? <span>+</span></summary><p>Online ordering is currently unavailable. You can browse the menu before your visit.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="#home"><span>COFFEE</span><span>CRIB</span><i aria-hidden="true"></i></a><p>© 2024 Coffee Crib. Made with love.</p><div><a href="#about">Instagram</a><a href="#faq">Contact</a></div></footer>
+  <dialog class="menu-dialog" data-menu-dialog aria-labelledby="menu-dialog-title"><button class="dialog-close" type="button" aria-label="Close menu">×</button><p class="section-kicker">THE CRIB MENU</p><h2 id="menu-dialog-title">Pick your <em>pleasure.</em></h2><div class="dialog-items"><div><span>Iced Latte</span><strong>₱150</strong></div><div><span>Cold Brew</span><strong>₱140</strong></div><div><span>Americano</span><strong>₱120</strong></div><div><span>Crib Cookie</span><strong>₱95</strong></div></div></dialog>
+  <script src="../script.js"></script>
+</body>
 </html>
