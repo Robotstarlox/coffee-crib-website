@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coffee Crib | Menu</title>
+  <meta name="description" content="Coffee Crib — brewed with love, served with joy.">
+  <title>Coffee Crib | Cafe & Kitchen</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -12,12 +13,11 @@
     rel="stylesheet">
   <link rel="stylesheet" href="../style/general.css">
   <link rel="stylesheet" href="../style/index.css">
-  <link rel="stylesheet" href="../style/menu.css">
 </head>
 
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html#home" aria-label="Coffee Crib home">
+  <header class="site-header" id="home">
+    <a class="brand" href="#home" aria-label="Coffee Crib home">
       <span>COFFEE</span><span>CRIB</span><i aria-hidden="true"></i>
     </a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"
@@ -25,461 +25,116 @@
       <span></span><span></span><span></span>
     </button>
     <nav class="main-nav" id="primary-nav" aria-label="Primary navigation">
-      <a href="index.html#home">Home</a>
-      <a href="menu.html">Menu</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="#home" aria-current="location">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#order">Order</a>
+      <a href="#faq">FAQ</a>
     </nav>
   </header>
-
   <main>
-    <section class="menu-page section-wrap" aria-labelledby="menu-title">
-      <header class="menu-page-heading">
-        <h1 id="menu-title">MENU</h1>
-      </header>
-
-      <div class="menu-browser">
-        <nav class="menu-sidebar" aria-label="Menu categories">
-          <button class="menu-category" type="button" data-category="Coffee" aria-pressed="true">Coffee</button>
-          <button class="menu-category" type="button" data-category="Drinks" aria-pressed="false">Drinks</button>
-          <button class="menu-category" type="button" data-category="Pasta and Sandwiches" aria-pressed="false">Pasta
-            and Sandwiches</button>
-          <button class="menu-category" type="button" data-category="Rice Meals" aria-pressed="false">Rice
-            Meals</button>
-          <button class="menu-category" type="button" data-category="Snacks" aria-pressed="false">Snacks</button>
-        </nav>
-
-        <section class="menu-results" aria-live="polite">
-          <section class="menu-group" data-category="Coffee">
-            <h3 class="menu-group-title">Coffee Classics</h3>
-            <div class="menu-items">
-              <article class="menu-item" data-category="Coffee">
-                <h3>Americano</h3>
-                <dl class="menu-item-prices">
-                  <div>
-                    <dt>Hot</dt>
-                    <dd>₱85</dd>
-                  </div>
-                  <div>
-                    <dt>Cold</dt>
-                    <dd>₱120</dd>
-                  </div>
-                </dl>
-              </article>
-
-              <article class="menu-item" data-category="Coffee">
-                <h3>Latte</h3>
-                <dl class="menu-item-prices">
-                  <div>
-                    <dt>Hot</dt>
-                    <dd>₱125</dd>
-                  </div>
-                  <div>
-                    <dt>Cold</dt>
-                    <dd>₱140</dd>
-                  </div>
-                </dl>
-              </article>
-
-              <article class="menu-item" data-category="Coffee">
-                <h3>Capuccino</h3>
-                <dl class="menu-item-prices">
-                  <div>
-                    <dt>Hot</dt>
-                    <dd>₱125</dd>
-                  </div>
-                </dl>
-              </article>
-
-              <article class="menu-item" data-category="Coffee">
-                <h3>Brown Sugar Latte</h3>
-                <dl class="menu-item-prices">
-                  <div>
-                    <dt>Hot</dt>
-                    <dd>₱140</dd>
-                  </div>
-                  <div>
-                    <dt>Cold</dt>
-                    <dd>₱155</dd>
-                  </div>
-                </dl>
-              </article>
-
-              <article class="menu-item" data-category="Coffee">
-                <h3>Mocha</h3>
-                <dl class="menu-item-prices">
-                  <div>
-                    <dt>Hot</dt>
-                    <dd>₱140</dd>
-                  </div>
-                  <div>
-                    <dt>Cold</dt>
-                    <dd>₱155</dd>
-                  </div>
-                </dl>
-              </article>
-
-              <article class="menu-item" data-category="Coffee">
-                <h3>Spanish Late</h3>
-                <dl class="menu-item-prices">
-                  <div>
-                    <dt>Hot</dt>
-                    <dd>₱140</dd>
-                  </div>
-                  <div>
-                    <dt>Cold</dt>
-                    <dd>₱155</dd>
-                  </div>
-                </dl>
-              </article>
-
-              <article class="menu-item" data-category="Coffee">
-                <h3>Caramel Macchiato</h3>
-                <dl class="menu-item-prices">
-                  <div>
-                    <dt>Hot</dt>
-                    <dd>₱140</dd>
-                  </div>
-                  <div>
-                    <dt>Cold</dt>
-                    <dd>₱155</dd>
-                  </div>
-                </dl>
-              </article>
-
-              <article class="menu-item" data-category="Coffee">
-                <h3>Dirty Matcha</h3>
-                <dl class="menu-item-prices">
-                  <div>
-                    <dt>Cold</dt>
-                    <dd>₱190</dd>
-                  </div>
-                </dl>
-              </article>
-            </div>
-          </section>
-
-          <section class="menu-group" data-category="Coffee">
-            <h3 class="menu-group-title">Coffee-Based Drinks</h3>
-            <div class="menu-items">
-              <article class="menu-item" data-category="Coffee">
-                <h3>Sea Salt Cream Latte</h3>
-                <p class="menu-item-price">₱180</p>
-              </article>
-
-              <article class="menu-item" data-category="Coffee">
-                <h3>Brown Coco Latte</h3>
-                <p class="menu-item-price">₱175</p>
-              </article>
-
-
-              <article class="menu-item" data-category="Coffee">
-                <h3>Cafe De Sua</h3>
-                <p class="menu-item-price">₱150</p>
-              </article>
-
-              <article class="menu-item" data-category="Coffee">
-                <h3>Tiramisu Latte</h3>
-                <p class="menu-item-price">₱150</p>
-              </article>
-
-            </div>
-          </section>
-
-          <section class="menu-group" data-category="Coffee">
-            <h3 class="menu-group-title">Frappe</h3>
-            <div class="menu-items">
-              <article class="menu-item" data-category="Coffee">
-                <h3>Mocha</h3>
-                <p class="menu-item-price">₱185</p>
-              </article>
-
-              <article class="menu-item" data-category="Coffee">
-                <h3>Caramel</h3>
-                <p class="menu-item-price">₱175</p>
-              </article>
-
-            </div>
-          </section>
-
-          <section class="menu-group" data-category="Drinks" hidden>
-            <h3 class="menu-group-title">Hot (80oz)</h3>
-            <div class="menu-items">
-              <article class="menu-item" data-category="Drinks">
-                <h3>Tea</h3>
-                <p class="menu-item-price">₱99</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Lemonade</h3>
-                <p class="menu-item-price">₱110</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Honey Lemonade</h3>
-                <p class="menu-item-price">₱120</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Chocolate</h3>
-                <p class="menu-item-price">₱120</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Matcha Latte</h3>
-                <p class="menu-item-price">₱140</p>
-              </article>
-            </div>
-          </section>
-          <section class="menu-group" data-category="Drinks" hidden>
-            <h3 class="menu-group-title">Iced (16oz)</h3>
-            <div class="menu-items">
-              <article class="menu-item" data-category="Drinks">
-                <h3>Green Tea</h3>
-                <p class="menu-item-price">₱99</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Raspberry Iced Tea</h3>
-                <p class="menu-item-price">₱99</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Lemonade</h3>
-                <p class="menu-item-price">₱120</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Honey Lemonade</h3>
-                <p class="menu-item-price">₱135</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Chocolate</h3>
-                <p class="menu-item-price">₱135</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Strawberry Fruit Tea</h3>
-                <p class="menu-item-price">₱135</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Mango Fruit Tea</h3>
-                <p class="menu-item-price">₱145</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Pink Milk</h3>
-                <p class="menu-item-price">₱140</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Mango Cloud</h3>
-                <p class="menu-item-price">₱170</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Matcha Latte</h3>
-                <p class="menu-item-price">₱180</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Cream Cheese Matcha</h3>
-                <p class="menu-item-price">₱195</p>
-              </article>
-            </div>
-          </section>
-          <section class="menu-group" data-category="Drinks" hidden>
-            <h3 class="menu-group-title">Frappe</h3>
-            <div class="menu-items">
-              <article class="menu-item" data-category="Drinks">
-                <h3>Choco Loco</h3>
-                <p class="menu-item-price">₱180</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Strawberry Cream</h3>
-                <p class="menu-item-price">₱185</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Choco Oreo</h3>
-                <p class="menu-item-price">₱195</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Caramel Matcha</h3>
-                <p class="menu-item-price">₱210</p>
-              </article>
-            </div>
-          </section>
-          <section class="menu-group" data-category="Drinks" hidden>
-            <h3 class="menu-group-title">Oat Milk Specials</h3>
-            <div class="menu-items">
-              <article class="menu-item" data-category="Drinks">
-                <h3>Ube Oat</h3>
-                <p class="menu-item-price">₱175</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Honey Cinnamon Oat</h3>
-                <p class="menu-item-price">₱190</p>
-              </article>
-              <article class="menu-item" data-category="Drinks">
-                <h3>Seasalt Caramel Oat</h3>
-                <p class="menu-item-price">₱210</p>
-              </article>
-            </div>
-          </section>
-          <section class="menu-group" data-category="Pasta and Sandwiches" hidden>
-            <h3 class="menu-group-title">Pasta</h3>
-            <div class="menu-items">
-              <article class="menu-item" data-category="Pasta and Sandwiches">
-                <h3>Creamy Mushroom Chicken</h3>
-                <p class="menu-item-price">₱185</p>
-              </article>
-              <article class="menu-item" data-category="Pasta and Sandwiches">
-                <h3>Homestyle Meatball Spaghetti</h3>
-                <p class="menu-item-price">₱189</p>
-              </article>
-              <article class="menu-item" data-category="Pasta and Sandwiches">
-                <h3>Chicken Pesto</h3>
-                <p class="menu-item-price">₱189</p>
-              </article>
-            </div>
-          </section>
-          <section class="menu-group" data-category="Pasta and Sandwiches" hidden>
-            <h3 class="menu-group-title">Sandwich</h3>
-            <div class="menu-items">
-              <article class="menu-item" data-category="Pasta and Sandwiches">
-                <h3>Clubhouse Sandwich</h3>
-                <p class="menu-item-price">₱199</p>
-              </article>
-            </div>
-          </section>
-
-          <section class="menu-group" data-category="Pasta and Sandwiches" hidden>
-            <h3 class="menu-group-title">Burgers</h3>
-            <div class="menu-items">
-              <article class="menu-item" data-category="Pasta and Sandwiches">
-                <h3>Cheeseburger</h3>
-                <p class="menu-item-price">₱169</p>
-              </article>
-              <article class="menu-item" data-category="Pasta and Sandwiches">
-                <h3>BBQ Burger</h3>
-                <p class="menu-item-price">₱169</p>
-              </article>
-              <article class="menu-item" data-category="Pasta and Sandwiches">
-                <h3>The Crib Classic</h3>
-                <p class="menu-item-price">₱185</p>
-              </article>
-              <article class="menu-item" data-category="Pasta and Sandwiches">
-                <h3>Breakfast B</h3>
-                <p class="menu-item-price">₱199</p>
-              </article>
-              <article class="menu-item" data-category="Pasta and Sandwiches">
-                <h3>Crispy Chick</h3>
-                <p class="menu-item-price">₱190</p>
-              </article>
-              <article class="menu-item" data-category="Pasta and Sandwiches">
-                <h3>Chicken Supreme</h3>
-                <p class="menu-item-price">₱199</p>
-              </article>
-            </div>
-            <p class="menu-addons"><strong>Add-ons:</strong> Egg ₱25 | Ham ₱25 | Cheese Slice ₱25 | Sriracha Hot Sauce
-              ₱25 | Bacon ₱25 | Beef Patty ₱99 | </p>
-          </section>
-
-          <section class="menu-group" data-category="Rice Meals" hidden>
-            <h3 class="menu-group-title">Rice Meals</h3>
-            <div class="menu-items">
-              <article class="menu-item" data-category="Rice Meals">
-                <h3>Chicken Sisig</h3>
-                <p class="menu-item-price">₱179</p>
-              </article>
-              <article class="menu-item" data-category="Rice Meals">
-                <h3>Chicken Salpicao</h3>
-                <p class="menu-item-price">₱170</p>
-              </article>
-              <article class="menu-item" data-category="Rice Meals">
-                <h3>Chicken Satay</h3>
-                <p class="menu-item-price">₱170</p>
-              </article>
-              <article class="menu-item" data-category="Rice Meals">
-                <h3>Boneless Chick</h3>
-                <p class="menu-item-price">₱179</p>
-              </article>
-              <article class="menu-item" data-category="Rice Meals">
-                <h3>Burger Steak</h3>
-                <p class="menu-item-price">₱179</p>
-              </article>
-              <article class="menu-item" data-category="Rice Meals">
-                <h3>Pork Tapa</h3>
-                <p class="menu-item-price">₱179</p>
-              </article>
-              <article class="menu-item" data-category="Rice Meals">
-                <h3>Pork Sisig</h3>
-                <p class="menu-item-price">₱189</p>
-              </article>
-              <article class="menu-item" data-category="Rice Meals">
-                <h3>Butter Garlic Chicken</h3>
-                <p class="menu-item-price">₱189</p>
-              </article>
-              <article class="menu-item" data-category="Rice Meals">
-                <h3>Teriyaki Chicken</h3>
-                <p class="menu-item-price">₱189</p>
-              </article>
-              <article class="menu-item" data-category="Rice Meals">
-                <h3>Spicy Buffalo Chicken</h3>
-                <p class="menu-item-price">₱189</p>
-              </article>
-              <article class="menu-item" data-category="Rice Meals">
-                <h3>Chimi Liempo</h3>
-                <p class="menu-item-price">₱219</p>
-              </article>
-              <article class="menu-item" data-category="Rice Meals">
-                <h3>Lechon Kawali</h3>
-                <p class="menu-item-price">₱219</p>
-              </article>
-            </div>
-            <p class="menu-addons"><strong>Add On:</strong> Spicy ₱8 | Egg ₱25 | Ham ₱25 | Cheese Sauce ₱30 | Bacon ₱35
-            </p>
-          </section>
-
-          <section class="menu-group" data-category="Snacks" hidden>
-            <h3 class="menu-group-title">Short Orders</h3>
-            <div class="menu-items">
-              <article class="menu-item" data-category="Snacks">
-                <h3>Pork Siomai</h3>
-                <dl class="menu-item-prices menu-item-prices--three">
-                  <div>
-                    <dt>5 pcs</dt>
-                    <dd>₱85</dd>
-                  </div>
-                  <div>
-                    <dt>10 pcs</dt>
-                    <dd>₱150</dd>
-                  </div>
-                  <div>
-                    <dt>20 pcs</dt>
-                    <dd>₱260</dd>
-                  </div>
-                </dl>
-              </article>
-              <article class="menu-item" data-category="Snacks">
-                <h3>Regular Fries</h3>
-                <p class="menu-item-price">₱90</p>
-              </article>
-              <article class="menu-item" data-category="Snacks">
-                <h3>Cheesy Bacon Fries</h3>
-                <p class="menu-item-price">₱135</p>
-              </article>
-              <article class="menu-item" data-category="Snacks">
-                <h3>Beef Poutine Fries</h3>
-                <p class="menu-item-price">₱145</p>
-              </article>
-              <article class="menu-item" data-category="Snacks">
-                <h3>Cheesy Beef Nachos</h3>
-                <p class="menu-item-price">₱219</p>
-              </article>
-              <article class="menu-item" data-category="Snacks">
-                <h3>Loaded Nachos</h3>
-                <p class="menu-item-price">₱249</p>
-              </article>
-            </div>
-          </section>
-        </section>
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 class="visually-hidden" id="hero-title">Coffee Crib</h1>
+      <div class="hero-stage">
+        <div class="hero-wordmark" aria-hidden="true">
+          <div class="wordmark-row">
+            <div class="wordmark-track"><span>COFFEE CRIB</span><span>COFFEE CRIB</span></div>
+          </div>
+          <div class="wordmark-row">
+            <div class="wordmark-track"><span>COFFEE CRIB</span><span>COFFEE CRIB</span></div>
+          </div>
+          <div class="wordmark-row">
+            <div class="wordmark-track"><span>COFFEE CRIB</span><span>COFFEE CRIB</span></div>
+          </div>
+        </div>
+        <img class="drink" src="../assets/iced-latte.webp" width="644" height="1150"
+          alt="Coffee Crib iced latte with a yellow caf? label" fetchpriority="high">
+      </div>
+      <div class="hero-bottom">
+        <p>Brewed with love, served with joy</p>
+        <a class="button button-dark hero-order" href="#order"><span class="cup-icon"
+            aria-hidden="true"><span></span></span>Order Now</a>
+      </div>
+    </section>
+    <section class="intro section-wrap" id="about">
+      <div>
+        <p class="section-kicker">WELCOME TO THE CRIB</p>
+        <h2>Your daily dose<br>of <em>good coffee.</em></h2>
+      </div>
+      <p class="intro-copy">A cozy corner for bold brews, good food, and even better company. Come as you are — stay for
+        the comfort.</p>
+    </section>
+    <section class="menu-section section-wrap" id="menu">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">SOMETHING FOR EVERY MOOD</p>
+          <h2>Find your <em>favorite.</em></h2>
+        </div><button class="text-button" type="button" data-open-menu>View full menu <span>↗</span></button>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card featured-card"><span class="card-number">01</span>
+          <div class="card-art latte-art" aria-hidden="true">☕</div>
+          <h3>Iced Coffee</h3>
+          <p>Cool, creamy, and made for slow sips.</p>
+        </article>
+        <article class="menu-card"><span class="card-number">02</span>
+          <div class="card-art pastry-art" aria-hidden="true">◒</div>
+          <h3>Fresh Bakes</h3>
+          <p>Warm from the oven, every morning.</p>
+        </article>
+        <article class="menu-card"><span class="card-number">03</span>
+          <div class="card-art coffee-art" aria-hidden="true">✦</div>
+          <h3>Hot Brews</h3>
+          <p>Rich, comforting, and brewed just right.</p>
+        </article>
+      </div>
+    </section>
+    <section class="order-section" id="order">
+      <div class="order-inner section-wrap">
+        <p class="section-kicker">GOOD THINGS ARE WAITING</p>
+        <h2>Make it a <em>coffee</em><br>kind of day.</h2>
+        <p>Online ordering is currently unavailable.</p><button class="button button-light" type="button"
+          data-open-menu>Browse drinks <span>↗</span></button>
+      </div>
+    </section>
+    <section class="faq section-wrap" id="faq">
+      <div>
+        <p class="section-kicker">CURIOSITY WELCOME</p>
+        <h2>Frequently<br><em>asked.</em></h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Where can I find you? <span>+</span></summary>
+          <p>We are tucked into your favorite neighborhood, ready with a fresh cup. Check our socials for the latest
+            location and opening hours.</p>
+        </details>
+        <details>
+          <summary>Do you offer dairy-free options? <span>+</span></summary>
+          <p>Yes! Ask our baristas about oat, soy, and almond milk alternatives.</p>
+        </details>
+        <details>
+          <summary>Can I order ahead? <span>+</span></summary>
+          <p>Online ordering is currently unavailable. You can browse the menu before your visit.</p>
+        </details>
       </div>
     </section>
   </main>
-  <footer class="site-footer">
-    <a class="brand" href="index.html#home"><span>COFFEE</span><span>CRIB</span><i aria-hidden="true"></i></a>
+  <footer class="site-footer"><a class="brand" href="#home"><span>COFFEE</span><span>CRIB</span><i
+        aria-hidden="true"></i></a>
     <p>© 2024 Coffee Crib. Made with love.</p>
-    <div><a href="index.html#about">Instagram</a><a href="contact.html">Contact</a></div>
+    <div><a href="#about">Instagram</a><a href="#faq">Contact</a></div>
   </footer>
+  <dialog class="menu-dialog" data-menu-dialog aria-labelledby="menu-dialog-title"><button class="dialog-close"
+      type="button" aria-label="Close menu">×</button>
+    <p class="section-kicker">THE CRIB MENU</p>
+    <h2 id="menu-dialog-title">Pick your <em>pleasure.</em></h2>
+    <div class="dialog-items">
+      <div><span>Iced Latte</span><strong>₱150</strong></div>
+      <div><span>Cold Brew</span><strong>₱140</strong></div>
+      <div><span>Americano</span><strong>₱120</strong></div>
+      <div><span>Crib Cookie</span><strong>₱95</strong></div>
+    </div>
+  </dialog>
   <script src="../script.js"></script>
 </body>
 
