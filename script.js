@@ -58,3 +58,25 @@ document.addEventListener("keydown", event => {
 
 window.addEventListener("hashchange", updateCurrentLink);
 updateCurrentLink();
+
+const menuCategories = document.querySelectorAll(".menu-category");
+const menuGroups = document.querySelectorAll(".menu-group");
+const menuCategoryTitle = document.querySelector("#menu-category-title");
+
+menuCategories.forEach(button => {
+  button.addEventListener("click", () => {
+    const category = button.dataset.category;
+
+    menuCategories.forEach(categoryButton => {
+      categoryButton.setAttribute("aria-pressed", String(categoryButton === button));
+    });
+
+    menuGroups.forEach(group => {
+      group.hidden = group.dataset.category !== category;
+    });
+
+    if (menuCategoryTitle) {
+      menuCategoryTitle.textContent = category;
+    }
+  });
+});
