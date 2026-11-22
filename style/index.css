@@ -571,9 +571,10 @@
   color: var(--brown-soft)
 }
 
-.site-footer div {
+.site-footer .footer-links {
   display: flex;
-  gap: 22px;
+  flex-wrap: wrap;
+  gap: 12px 22px;
   font-weight: 700
 }
 
