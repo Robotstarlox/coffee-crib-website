@@ -8,6 +8,32 @@
     padding-block: 20px clamp(90px, 11vw, 150px);
 }
 
+.contact-hero,
+.contact-form-section,
+.contact-content,
+.hours-section {
+    animation: contact-enter .55s cubic-bezier(.2, .7, .3, 1) both;
+}
+
+.contact-form-section {
+    animation-delay: .08s;
+}
+
+.contact-content {
+    animation-delay: .16s;
+}
+
+.hours-section {
+    animation-delay: .22s;
+}
+
+@keyframes contact-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
 .contact-hero {
     grid-column: 1 / -1;
     max-width: 720px;
@@ -190,6 +216,16 @@
     background: var(--paper);
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .info-item {
+        transition: transform .2s ease-out;
+    }
+
+    .info-item:hover {
+        transform: translateY(-2px);
+    }
+}
+
 .info-icon-wrap {
     grid-row: span 2;
     display: grid;
@@ -324,5 +360,14 @@
         align-items: flex-start;
         flex-direction: column;
         gap: 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-hero,
+    .contact-form-section,
+    .contact-content,
+    .hours-section {
+        animation: none;
     }
 }
