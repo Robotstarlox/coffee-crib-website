@@ -101,10 +101,56 @@
   align-content: start;
   gap: 18px;
   min-height: 190px;
-  padding: 24px;
+  padding: 14px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--cream);
+}
+
+.menu-item-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .menu-item {
+    transition: transform .2s ease-out;
+  }
+
+  .menu-item:hover {
+    position: relative;
+    z-index: 1;
+    transform: scale(1.02);
+  }
+
+  .menu-item-image {
+    transition: transform .2s ease-out;
+  }
+
+  .menu-item-image.is-hovered {
+    position: relative;
+    z-index: 1;
+    transform: perspective(700px) rotateX(var(--menu-image-tilt-y, 0deg)) rotateY(var(--menu-image-tilt-x, 0deg)) scale(1.06);
+    transform-origin: var(--menu-image-pointer-x, 50%) var(--menu-image-pointer-y, 50%);
+  }
+}
+
+.menu-item h3,
+.menu-item-prices,
+.menu-item-price {
+  margin-inline: 10px;
+}
+
+.menu-item h3 {
+  margin: 4px 10px 0;
+}
+
+.menu-item-prices,
+.menu-item-price {
+  margin-right: 10px;
+  margin-left: 10px;
 }
 
 .menu-item[hidden] {
@@ -149,6 +195,18 @@
 .menu-item-price {
   margin: auto 0 0;
   font-weight: 700;
+}
+
+.menu-item h3 {
+  margin: 4px 10px 0;
+}
+
+.menu-item-prices {
+  margin: auto 10px 0;
+}
+
+.menu-item-price {
+  margin: auto 10px 0;
 }
 
 .menu-addons {

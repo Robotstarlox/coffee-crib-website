@@ -80,3 +80,30 @@ menuCategories.forEach(button => {
     }
   });
 });
+
+const menuItemImages = document.querySelectorAll(".menu-item-image");
+const canTiltMenuImages = window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (canTiltMenuImages) {
+  menuItemImages.forEach(image => {
+    image.addEventListener("pointerenter", () => image.classList.add("is-hovered"));
+    image.addEventListener("pointermove", event => {
+      const bounds = image.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+
+      image.style.setProperty("--menu-image-tilt-x", `${(x - 0.5) * 6}deg`);
+      image.style.setProperty("--menu-image-tilt-y", `${(0.5 - y) * 6}deg`);
+      image.style.setProperty("--menu-image-pointer-x", `${x * 100}%`);
+      image.style.setProperty("--menu-image-pointer-y", `${y * 100}%`);
+    });
+    image.addEventListener("pointerleave", () => {
+      image.classList.remove("is-hovered");
+      image.style.removeProperty("--menu-image-tilt-x");
+      image.style.removeProperty("--menu-image-tilt-y");
+      image.style.removeProperty("--menu-image-pointer-x");
+      image.style.removeProperty("--menu-image-pointer-y");
+    });
+  });
+}

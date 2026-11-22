@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Menu item placeholder">
+  <rect width="640" height="420" fill="#f2ead9"/>
+  <circle cx="320" cy="210" r="118" fill="#d9c5a2"/>
+  <circle cx="320" cy="210" r="82" fill="#b88a52"/>
+  <path d="M402 210c0-45-37-82-82-82v164c45 0 82-37 82-82z" fill="#e5d6b8"/>
+  <ellipse cx="320" cy="210" rx="82" ry="82" fill="none" stroke="#fff8e8" stroke-width="8"/>
+  <path d="M320 128c45 0 82 37 82 82" fill="none" stroke="#fff8e8" stroke-width="8" stroke-linecap="round"/>
+</svg>
