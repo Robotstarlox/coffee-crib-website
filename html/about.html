@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Coffee Crib story — from a little shop in Taft North, Mandurriao to our home on Commission Civil Street, Jaro.">
   <title>Coffee Crib | About</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +13,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="../style/general.css">
   <link rel="stylesheet" href="../style/index.css">
+  <link rel="stylesheet" href="../style/about.css">
 </head>
 
 <body>
@@ -30,12 +32,132 @@
       <a href="contact.html">Contact</a>
     </nav>
   </header>
+
+  <main>
+    <!--
+      THE SPILL
+      - The section starts with .is-pouring, so the animation plays on page load
+        (i.e. right after someone clicks "About"). No JS needed for the first pour.
+      - about.js only handles the "Spill it again" replay + missing-image placeholders.
+      - prefers-reduced-motion users get the finished spill instantly.
+    -->
+    <section class="about-spill is-pouring" data-spill aria-labelledby="about-title">
+
+      <!-- The cup that tips over. Team: provide an UPRIGHT cup, CSS does the tipping. -->
+      <figure class="img-slot spill-cup" data-needs="assets/about/cup.png">
+        <img src="../assets/about/cup.png" alt="" width="400" height="400">
+      </figure>
+
+      <div class="spill-surface">
+        <!-- The coffee puddle itself (purely decorative, so hidden from screen readers) -->
+        <svg class="spill-pool" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"
+          focusable="false">
+          <defs>
+            <radialGradient id="coffee-fill" cx="12%" cy="6%" r="110%">
+              <stop offset="0" stop-color="#6e4630" />
+              <stop offset=".35" stop-color="#4a2a1b" />
+              <stop offset="1" stop-color="#2f1a10" />
+            </radialGradient>
+            <!-- "goo" filter: melts the droplets into the puddle like real liquid -->
+            <filter id="goo" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur" />
+              <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
+                result="goo" />
+              <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+            </filter>
+          </defs>
+
+          <g class="pool" filter="url(#goo)">
+            <!-- Fallback shape. about.js redraws it to fit the real size of the content,
+                 so the wavy edge stays the same size on phones and big screens. -->
+            <path class="pool-body" fill="url(#coffee-fill)" d="M120 60 C260 20 380 70 520 40 C660 10 800 50 900 70 C980 90 975 200 960 300 C945 420 990 520 965 640 C940 760 985 860 920 935 C840 990 700 960 560 975 C420 990 300 950 180 970 C80 985 30 900 40 790 C50 660 15 540 35 420 C55 300 10 180 50 110 C70 75 95 65 120 60 Z" />
+            <!-- splash droplets around the rim -->
+            <circle class="drop" style="--i:0" cx="985" cy="190" r="14" fill="#3a2116" />
+            <circle class="drop" style="--i:1" cx="1000" cy="520" r="20" fill="#331d12" />
+            <circle class="drop" style="--i:2" cx="830" cy="1000" r="16" fill="#2f1a10" />
+            <circle class="drop" style="--i:3" cx="430" cy="1003" r="11" fill="#2f1a10" />
+            <circle class="drop" style="--i:4" cx="8" cy="640" r="17" fill="#331d12" />
+            <circle class="drop" style="--i:5" cx="640" cy="8" r="10" fill="#4a2a1b" />
+          </g>
+
+          <!-- crema sheen: a soft highlight so it reads as liquid, not a flat shape -->
+          <ellipse class="pool-sheen" cx="300" cy="200" rx="230" ry="110" fill="#fffefa" opacity=".06"
+            transform="rotate(-12 300 200)" />
+        </svg>
+
+        <div class="spill-content">
+          <header class="about-head">
+            <p class="section-kicker" data-reveal style="--d:0">A LITTLE ABOUT THE CRIB</p>
+            <h1 id="about-title" data-reveal style="--d:1">Our story,<br><em>spilled.</em></h1>
+            <p class="about-lead" data-reveal style="--d:2">Coffee Crib started at a little shop in Taft North,
+              Mandurriao with a simple idea of creating a place where people can enjoy good coffee and good comfort
+              food.</p>
+          </header>
+
+          <!-- Three "stops" floating in the puddle like dropped polaroids -->
+          <ol class="about-stops">
+            <li class="stop" data-reveal style="--d:3">
+              <figure class="img-slot polaroid" data-needs="assets/about/shop-taft.jpg">
+                <img src="../assets/about/shop-taft.jpg" alt="The original Coffee Crib shop in Taft North, Mandurriao"
+                  width="800" height="1000" loading="lazy">
+              </figure>
+              <span class="stop-num">01</span>
+              <h2>Taft North, Mandurriao</h2>
+              <p>Where it all started — one little shop, good coffee, good comfort food.</p>
+            </li>
+            <li class="stop" data-reveal style="--d:4">
+              <figure class="img-slot polaroid" data-needs="assets/about/crew.jpg">
+                <img src="../assets/about/crew.jpg" alt="The Coffee Crib team through the years" width="800"
+                  height="1000" loading="lazy">
+              </figure>
+              <span class="stop-num">02</span>
+              <h2>The ups &amp; downs</h2>
+              <p>Over the years, we’ve had our fair share of ups and downs, and later moved to our current location
+                at Commission Civil Street, Jaro.</p>
+            </li>
+            <li class="stop" data-reveal style="--d:5">
+              <figure class="img-slot polaroid" data-needs="assets/about/shop-jaro.jpg">
+                <img src="../assets/about/shop-jaro.jpg"
+                  alt="Coffee Crib today on Commission Civil Street, Jaro" width="800" height="1000" loading="lazy">
+              </figure>
+              <span class="stop-num">03</span>
+              <h2>Commission Civil St., Jaro</h2>
+              <p>But our goal has always been the same — to create a cozy, welcoming space where everyone feels like
+                they’re at home.</p>
+            </li>
+          </ol>
+
+          <blockquote class="about-quote" data-reveal style="--d:6">
+            <figure class="img-slot quote-ring" data-needs="assets/about/coffee-ring.png" aria-hidden="true">
+              <img src="../assets/about/coffee-ring.png" alt="" width="600" height="600" loading="lazy">
+            </figure>
+            <p>Whether it’s simply drinking your favorite coffee, a quick meal, a catch-up with friends, or just a
+              little break from the day, <em>we’re happy to be part of it.</em></p>
+          </blockquote>
+
+          <div class="about-actions" data-reveal style="--d:7">
+            <a class="button button-light" href="contact.html">Come say hi <span aria-hidden="true">↗</span></a>
+            <button class="text-button spill-replay" type="button" data-spill-replay>Spill it again <span
+                aria-hidden="true">↺</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-visit section-wrap" aria-label="Where to find us">
+      <img class="visit-icon" src="../assets/about-icons/location.png" alt="" width="28" height="35">
+      <p>Find us at <strong>Commission Civil Street, Jaro</strong></p>
+      <a class="text-button" href="contact.html">Hours &amp; directions <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
   <footer class="site-footer">
     <a class="brand" href="index.html#home"><span>COFFEE</span><span>CRIB</span><i aria-hidden="true"></i></a>
     <p>© 2024 Coffee Crib. Made with love.</p>
     <div><a href="index.html#about">Instagram</a><a href="contact.html">Contact</a></div>
   </footer>
   <script src="../script.js"></script>
+  <script src="../about.js"></script>
 </body>
 
 </html>
