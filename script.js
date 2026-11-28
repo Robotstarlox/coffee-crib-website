@@ -59,6 +59,57 @@ document.addEventListener("keydown", event => {
 window.addEventListener("hashchange", updateCurrentLink);
 updateCurrentLink();
 
+const orderOptions = document.querySelector("#order-options");
+
+if (orderOptions) {
+  let orderTrigger;
+
+  function positionOrderOptions() {
+    if (!orderTrigger || !orderOptions.matches(":popover-open")) return;
+
+    const gap = 8;
+    const margin = 12;
+    const anchor = orderTrigger.getBoundingClientRect();
+    const { offsetWidth, offsetHeight } = orderOptions;
+    const { clientWidth, clientHeight } = document.documentElement;
+    const left = Math.max(margin, Math.min(anchor.left, clientWidth - offsetWidth - margin));
+    const below = anchor.bottom + gap;
+    const above = anchor.top - gap - offsetHeight;
+    const top = below + offsetHeight <= clientHeight - margin ? below : above;
+
+    orderOptions.style.left = `${left}px`;
+    orderOptions.style.top = `${Math.max(margin, Math.min(top, clientHeight - offsetHeight - margin))}px`;
+  }
+
+  document.querySelectorAll('[popovertarget="order-options"]').forEach(button => {
+    button.addEventListener("click", () => {
+      if (orderTrigger !== button && orderOptions.matches(":popover-open")) {
+        orderOptions.hidePopover();
+      }
+      orderTrigger = button;
+    });
+  });
+
+  orderOptions.addEventListener("toggle", positionOrderOptions);
+  window.addEventListener("resize", positionOrderOptions);
+  window.addEventListener("scroll", positionOrderOptions, { passive: true });
+}
+
+const homepageReveals = document.querySelectorAll(".home-page [data-reveal]");
+
+if (homepageReveals.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-revealed");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  homepageReveals.forEach(element => revealObserver.observe(element));
+}
+
 const menuCategories = document.querySelectorAll(".menu-category");
 const menuGroups = document.querySelectorAll(".menu-group");
 const menuCategoryTitle = document.querySelector("#menu-category-title");

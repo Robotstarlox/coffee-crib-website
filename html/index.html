@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="../style/index.css">
 </head>
 
-<body>
+<body class="home-page">
   <!--Navigation bar-->
   <header class="site-header" id="home">
     <a class="brand" href="index.html#home" aria-label="Coffee Crib home">
@@ -53,78 +53,81 @@
 
       <div class="hero-bottom">
         <p>Brewed with love, served with joy</p>
-        <a class="button button-dark hero-order" href="#order"><span class="cup-icon"
-            aria-hidden="true"><span></span></span>Order Now</a>
+        <button class="button button-dark hero-order" type="button" popovertarget="order-options"><span class="cup-icon"
+            aria-hidden="true"><span></span></span>Order Online</button>
       </div>
     </section>
 
-    <!--Introduction Section-->
-    <section class="intro section-wrap" id="about">
-      <div>
-        <p class="section-kicker">WELCOME TO THE CRIB</p>
-        <h2>Your daily dose<br>of <em>good coffee.</em></h2>
-      </div>
-      <p class="intro-copy">A cozy corner for bold brews, good food, and even better company. Come as you are — stay forthe comfort.</p>
-    </section>
-      
-    <section class="menu-section section-wrap" id="menu">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">SOMETHING FOR EVERY MOOD</p>
-          <h2>Find your <em>favorite.</em></h2>
-        </div><button class="text-button" type="button" data-open-menu>View full menu <span>↗</span></button>
-      </div>
-
-      <div class="menu-grid">
-        <article class="menu-card featured-card"><span class="card-number">01</span>
-          <div class="card-art latte-art" aria-hidden="true">☕</div>
-          <h3>Iced Coffee</h3>
-          <p>Cool, creamy, and made for slow sips.</p>
-        </article>
-        <article class="menu-card"><span class="card-number">02</span>
-          <div class="card-art pastry-art" aria-hidden="true">◒</div>
-          <h3>Fresh Bakes</h3>
-          <p>Warm from the oven, every morning.</p>
-        </article>
-        <article class="menu-card"><span class="card-number">03</span>
-          <div class="card-art coffee-art" aria-hidden="true">✦</div>
-          <h3>Hot Brews</h3>
-          <p>Rich, comforting, and brewed just right.</p>
-        </article>
+    <section class="intro" id="about" aria-labelledby="intro-title">
+      <div class="intro-inner section-wrap">
+        <h2 id="intro-title">A cozy corner for bold brews, good food, and even better company.</h2>
+        <div class="intro-collage" data-reveal>
+          <img class="intro-photo" src="../assets/coffee-crib-iced-drinks.jpg" width="720" height="900"
+            alt="Three iced drinks on a wooden table at Coffee Crib"
+            loading="lazy" decoding="async">
+          <p class="intro-copy">Catch up over an iced latte or settle in with a warm cup. There’s always room for another coffee at the Crib.</p>
+          <img class="intro-inset" src="../assets/coffee-crib-latte-art.jpg" width="720" height="720"
+            alt="Flower-shaped latte art in a yellow Coffee Crib mug"
+            loading="lazy" decoding="async">
+          <img class="intro-matcha" src="../assets/menu/matcha_latte.png" alt="" width="500" height="500"
+            loading="lazy" decoding="async">
+          <img class="intro-latte" src="../assets/menu/tiramisu_latte.png" alt="" width="500" height="500"
+            loading="lazy" decoding="async">
+        </div>
       </div>
     </section>
 
-    <section class="order-section" id="order">
-      <div class="order-inner section-wrap">
-        <p class="section-kicker">GOOD THINGS ARE WAITING</p>
-        <h2>Make it a <em>coffee</em><br>kind of day.</h2>
-        <p>Online ordering is currently unavailable.</p><button class="button button-light" type="button"
-          data-open-menu>Browse drinks <span>↗</span></button>
+    <section class="menu-section" id="menu" aria-labelledby="featured-title">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <h2 id="featured-title">Featured Drinks</h2>
+          <a class="button button-dark" href="menu.html">See Full Menu</a>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card" data-reveal>
+            <div class="menu-card-photo">
+              <img src="../assets/menu/spanish_latte.png" alt="" width="500" height="500"
+                loading="lazy" decoding="async">
+            </div>
+            <div class="menu-card-info">
+              <h3>Spanish Latte</h3>
+              <p>A smooth, sweet espresso latte, served hot or iced.</p>
+              <div class="menu-card-actions">
+                <span>From ₱140</span>
+                <button class="button button-dark" type="button" popovertarget="order-options">Order Online</button>
+              </div>
+            </div>
+          </article>
+          <article class="menu-card" data-reveal>
+            <div class="menu-card-photo">
+              <img src="../assets/menu/strawberry_matcha.png" alt="" width="500" height="500"
+                loading="lazy" decoding="async">
+            </div>
+            <div class="menu-card-info">
+              <h3>Strawberry Matcha</h3>
+              <p>Earthy matcha layered over sweet strawberry and ice.</p>
+              <div class="menu-card-actions">
+                <span>₱145</span>
+                <button class="button button-dark" type="button" popovertarget="order-options">Order Online</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="coffee-strip" aria-hidden="true">
+        <div class="coffee-strip-inner section-wrap">
+          <img src="../assets/menu/cafe_de_sua.png" alt="" width="500" height="500" loading="lazy" decoding="async">
+          <img src="../assets/menu/brown_coco_latte.png" alt="" width="500" height="500" loading="lazy" decoding="async">
+          <img src="../assets/menu/sea_salt_latte.png" alt="" width="500" height="500" loading="lazy" decoding="async">
+        </div>
       </div>
     </section>
-    
-    <!--FAQ Section-->
-    <section class="faq section-wrap" id="faq">
-      <div>
-        <p class="section-kicker">CURIOSITY WELCOME</p>
-        <h2>Frequently<br><em>asked.</em></h2>
-      </div>
-      <div class="faq-list">
-        <details open>
-          <summary>Where can I find you? <span>+</span></summary>
-          <p>We are tucked into your favorite neighborhood, ready with a fresh cup. Check our socials for the latest
-            location and opening hours.</p>
-        </details>
-        <details>
-          <summary>Do you offer dairy-free options? <span>+</span></summary>
-          <p>Yes! Ask our baristas about oat, soy, and almond milk alternatives.</p>
-        </details>
-        <details>
-          <summary>Can I order ahead? <span>+</span></summary>
-          <p>Online ordering is currently unavailable. You can browse the menu before your visit.</p>
-        </details>
-      </div>
-    </section>
+
+    <div class="order-options" id="order-options" popover role="group" aria-label="Order online">
+      <a href="https://app.grab.com/s/oh5x9GLD" target="_blank" rel="noopener noreferrer">Order on Grab</a>
+      <a href="https://www.foodpanda.ph/restaurant/s9ij/coffee-crib-jaro" target="_blank" rel="noopener noreferrer">Order on foodpanda</a>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -138,17 +141,6 @@
     </nav>
   </footer>
 
-  <dialog class="menu-dialog" data-menu-dialog aria-labelledby="menu-dialog-title"><button class="dialog-close"
-      type="button" aria-label="Close menu">×</button>
-    <p class="section-kicker">THE CRIB MENU</p>
-    <h2 id="menu-dialog-title">Pick your <em>pleasure.</em></h2>
-    <div class="dialog-items">
-      <div><span>Iced Latte</span><strong>₱150</strong></div>
-      <div><span>Cold Brew</span><strong>₱140</strong></div>
-      <div><span>Americano</span><strong>₱120</strong></div>
-      <div><span>Crib Cookie</span><strong>₱95</strong></div>
-    </div>
-  </dialog>
   <script src="../script.js"></script>
 </body>
 
