@@ -16,7 +16,10 @@
 
   // ---------- missing images -> labelled dashed slot ("add assets/about/...") ----------
   spill.querySelectorAll(".img-slot img").forEach(img => {
-    const markMissing = () => img.closest(".img-slot").classList.add("is-missing");
+    const markMissing = () => {
+      img.closest(".img-slot").classList.add("is-missing");
+      if (img.closest(".spill-cup")) drawPuddle(); // placeholder has a different size -> re-aim the spill
+    };
     if (img.complete && img.naturalWidth === 0) {
       markMissing();
     } else {
@@ -114,11 +117,22 @@
     const b = smoothPath(restA.map((p, i) => [(p[0] + restB[i][0]) / 2, (p[1] + restB[i][1]) / 2]));
     slosh.setAttribute("values", `${a};${b};${a}`);
 
-    // splash droplets just outside the rim
+    // Where the coffee comes from: the centre of the mug body (layout position,
+    // so the cup's own wobble animation doesn't throw it off).
+    const isMissing = cup.classList.contains("is-missing");
+    const ox = cup.offsetLeft + cup.offsetWidth * (isMissing ? 0.5 : 0.41) - surface.offsetLeft;
+    const oy = cup.offsetTop + cup.offsetHeight * 0.5 - surface.offsetTop;
+    pool.style.transformOrigin = `${ox}px ${oy}px`;
+
+    // splash droplets land just outside the rim; --dx/--dy let CSS fling them out of the cup
     drops.forEach((drop, i) => {
       const [x, y, nx, ny] = restA[Math.floor(((i + 0.5) / drops.length) * count)];
-      drop.setAttribute("cx", (x + nx * (wobble + 14)).toFixed(1));
-      drop.setAttribute("cy", (y + ny * (wobble + 14)).toFixed(1));
+      const dx = x + nx * (wobble + 14);
+      const dy = y + ny * (wobble + 14);
+      drop.setAttribute("cx", dx.toFixed(1));
+      drop.setAttribute("cy", dy.toFixed(1));
+      drop.style.setProperty("--dx", `${(ox - dx).toFixed(1)}px`);
+      drop.style.setProperty("--dy", `${(oy - dy).toFixed(1)}px`);
     });
 
     // crema sheen near where the coffee lands
@@ -128,13 +142,6 @@
     sheen.setAttribute("rx", rx.toFixed(1));
     sheen.setAttribute("ry", (rx * 0.45).toFixed(1));
     sheen.setAttribute("transform", `rotate(-12 ${sheen.getAttribute("cx")} ${sheen.getAttribute("cy")})`);
-
-    // spread from right under the cup's lip
-    const cupBox = cup.getBoundingClientRect();
-    const box = surface.getBoundingClientRect();
-    const ox = Math.max(0, cupBox.left + cupBox.width * 0.75 - box.left);
-    const oy = Math.max(0, cupBox.bottom - box.top);
-    pool.style.transformOrigin = `${ox}px ${oy}px`;
   }
 
   drawPuddle();

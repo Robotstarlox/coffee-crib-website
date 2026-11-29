@@ -1,6 +1,6 @@
 :root {
-    --cream: #f7f5f0;
-    --paper: #fffefa;
+    --cream: #ebdfcf;  /* "mocha cream" card colour */
+    --paper: #f5ece1;  /* "mocha cream" page background */
     --brown: #3a2116;
     --brown-soft: #684536;
     --yellow: #f6c91b;

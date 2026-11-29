@@ -10,7 +10,7 @@
 
 .site-header,
 .hero {
-  background: #fffefd;
+  background: var(--paper);
 }
 
 .site-header {
@@ -363,7 +363,7 @@ button[popovertarget="order-options"] {
     gap: 5px;
     border: 1px solid var(--line);
     border-radius: 50%;
-    background: #fffefd;
+    background: var(--paper);
   }
 
   .menu-toggle span {
@@ -381,7 +381,7 @@ button[popovertarget="order-options"] {
     padding: 10px 16px;
     border: 1px solid var(--line);
     border-radius: 16px;
-    background: #fffefd;
+    background: var(--paper);
     box-shadow: 0 12px 24px #39241920;
   }
 
