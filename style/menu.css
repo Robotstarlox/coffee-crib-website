@@ -3,13 +3,13 @@
 }
 
 .menu-page-heading {
-  margin-bottom: 55px;
+  margin-bottom: 14px;
 }
 
 .menu-page-heading h1 {
-  margin-bottom: 14px;
+  margin-bottom: 0;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(54px, 7vw, 88px);
+  font-size: clamp(40px, 4.5vw, 56px);
   font-weight: 900;
   line-height: .95;
   letter-spacing: -.04em;
@@ -22,8 +22,8 @@
 
 .menu-browser {
   display: grid;
-  grid-template-columns: minmax(170px, 230px) 1fr;
-  gap: clamp(35px, 7vw, 100px);
+  grid-template-columns: minmax(155px, 200px) 1fr;
+  gap: clamp(28px, 6vw, 76px);
 
 }
 
@@ -32,8 +32,8 @@
   flex-direction: column;
   align-items: stretch;
   border-right: black 1px solid;
-  padding-right: 20px;
-  gap: 8px;
+  padding-right: 16px;
+  gap: 6px;
 }
 
 .menu-sidebar h2 {
@@ -45,7 +45,7 @@
 }
 
 .menu-category {
-  padding: 14px 17px;
+  padding: 12px 14px;
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
@@ -66,6 +66,10 @@
 .menu-results > h2 {
   margin-bottom: 20px;
   font-size: clamp(28px, 3vw, 40px);
+}
+
+.menu-results {
+  padding-top: clamp(50px, 5vw, 68px);
 }
 
 .menu-group {
@@ -232,9 +236,13 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .menu-sidebar h2 {
+  .menu-page-heading {
     grid-column: 1 / -1;
     margin-bottom: 2px;
+  }
+
+  .menu-results {
+    padding-top: 0;
   }
 
   .menu-category {
