@@ -1,4 +1,7 @@
 .menu-page {
+  width: calc(100% - 64px);
+  margin-right: auto;
+  margin-left: 32px;
   padding-block: clamp(20px, 9vw, 20px) clamp(90px, 11vw, 160px);
 }
 
@@ -96,7 +99,7 @@
 
 .menu-items {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -221,6 +224,30 @@
   line-height: 1.6;
 }
 
+@media (max-width: 1499px) {
+  .menu-items {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1299px) {
+  .menu-items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .menu-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .menu-items {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 700px) {
   .menu-page-heading {
     margin-bottom: 38px;
@@ -233,7 +260,9 @@
 
   .menu-sidebar {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border-right: 0;
+    padding-right: 0;
   }
 
   .menu-page-heading {
@@ -246,8 +275,17 @@
   }
 
   .menu-category {
+    grid-column: span 2;
     padding: 12px 10px;
     text-align: center;
+  }
+
+  .menu-category[data-category="Rice Meals"] {
+    grid-column: 2 / span 2;
+  }
+
+  .menu-category[data-category="Snacks"] {
+    grid-column: 4 / span 2;
   }
 
 }

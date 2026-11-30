@@ -769,11 +769,14 @@ button[popovertarget="order-options"] {
 }
 
 @media (max-width: 700px) {
-
   .site-footer {
     align-items: flex-start;
     flex-direction: column;
-    gap: 25px;
-    padding: 40px 20px
+    gap: 16px;
+    padding: 24px 20px
+  }
+
+  .site-footer .footer-links {
+    gap: 8px 14px
   }
 }
