@@ -132,6 +132,20 @@ menuCategories.forEach(button => {
   });
 });
 
+const oatMilkSpecials = document.getElementById("oat-milk-specials");
+
+if (oatMilkSpecials) {
+  const showLinkedMenuGroup = () => {
+    if (window.location.hash === "#oat-milk-specials") {
+      document.querySelector('.menu-category[data-category="Drinks"]').click();
+      oatMilkSpecials.scrollIntoView();
+    }
+  };
+
+  showLinkedMenuGroup();
+  window.addEventListener("hashchange", showLinkedMenuGroup);
+}
+
 const menuItemImages = document.querySelectorAll(".menu-item-image");
 const canTiltMenuImages = window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
