@@ -672,9 +672,20 @@ button[popovertarget="order-options"] {
 
   .menu-grid { grid-template-columns: 1fr; }
   .menu-card {
-    grid-template-columns: minmax(90px, 1fr) minmax(0, 1.5fr);
+    grid-template-columns: minmax(70px, 1fr) minmax(0, 2.4fr);
     width: min(100%, 420px);
     margin-inline: auto;
+  }
+
+  .menu-card-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+    font-size: .9rem;
+  }
+
+  .menu-card-actions .button {
+    padding-inline: 10px;
+    white-space: nowrap;
   }
 }
 
@@ -820,6 +831,32 @@ button[popovertarget="order-options"] {
   margin: 0;
   padding-bottom: 22px;
   line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-list details[open] p {
+    animation: faq-answer-enter .3s ease-out both;
+  }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .faq-list details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size .3s ease, content-visibility .3s allow-discrete;
+    }
+
+    .faq-list details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+@keyframes faq-answer-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }
 
 .faq-list details a {
