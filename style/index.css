@@ -405,13 +405,12 @@ button[popovertarget="order-options"] {
   }
 
   .hero-stage {
-    height: clamp(315px, 98vw, 530px);
+    --hero-stage-height: clamp(315px, 98vw, 530px);
+    height: var(--hero-stage-height);
   }
 
   .hero-wordmark {
-    inset-block-start: 17%;
-    gap: .36em;
-    font-size: 15.4cqw;
+    font-size: calc(var(--hero-stage-height) * .377);
   }
 
   .drink {
@@ -608,6 +607,15 @@ button[popovertarget="order-options"] {
   width: 100%;
   height: auto;
   transform: scale(1.13);
+}
+
+/* Center the visible plates within the circle despite uneven PNG padding. */
+.featured-burger-steak {
+  translate: -1.13% 5.65%;
+}
+
+.featured-teriyaki-chicken {
+  translate: 1.47% 2.94%;
 }
 
 .menu-card h3 {
@@ -932,13 +940,17 @@ button[popovertarget="order-options"] {
 
 @media (max-width: 700px) {
   .site-footer {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 16px;
-    padding: 24px 20px
+    gap: clamp(10px, 3vw, 22px);
+    padding: 24px clamp(14px, 4vw, 28px)
+  }
+
+  .site-footer .brand {
+    flex: none;
+    width: clamp(48px, 14vw, 84px)
   }
 
   .site-footer .footer-links {
+    flex: 0 0 42%;
     gap: 8px 14px
   }
 }

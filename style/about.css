@@ -18,6 +18,7 @@
   --pad-top: clamp(56px, 7vw, 110px);
 
   position: relative;
+  isolation: isolate;
   padding: var(--pad-top) clamp(10px, 3vw, 48px) clamp(30px, 4vw, 60px);
   overflow: hidden;
   background: var(--paper);
