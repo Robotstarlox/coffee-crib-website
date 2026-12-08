@@ -67,25 +67,16 @@ h2 em {
 }
 
 .brand {
-    position: relative;
     display: inline-flex;
-    width: 128px;
-    flex-direction: column;
-    font-family: var(--serif);
-    font-size: 22px;
-    font-weight: 900;
-    line-height: .78;
-    letter-spacing: -.07em;
-    text-align: center
+    width: 96px;
+    align-items: center;
+    justify-content: center
 }
 
-.brand i {
-    width: 54px;
-    height: 10px;
-    margin: 8px auto 0;
-    border-top: 5px solid var(--yellow);
-    border-radius: 50%;
-    transform: rotate(-7deg)
+.brand img {
+    display: block;
+    width: 100%;
+    height: auto
 }
 
 .button {

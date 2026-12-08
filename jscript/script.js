@@ -114,6 +114,26 @@ const menuCategories = document.querySelectorAll(".menu-category");
 const menuGroups = document.querySelectorAll(".menu-group");
 const menuCategoryTitle = document.querySelector("#menu-category-title");
 
+menuCategories.forEach((button, index) => {
+  button.style.setProperty("--menu-category-index", index);
+});
+
+function animateMenuCategory(category) {
+  menuGroups.forEach(group => {
+    group.classList.remove("is-entering");
+
+    if (group.dataset.category !== category) return;
+
+    const items = group.querySelectorAll(".menu-item");
+    items.forEach((item, index) => {
+      item.style.setProperty("--menu-item-index", index);
+    });
+
+    void group.offsetWidth;
+    group.classList.add("is-entering");
+  });
+}
+
 menuCategories.forEach(button => {
   button.addEventListener("click", () => {
     const category = button.dataset.category;
@@ -126,11 +146,21 @@ menuCategories.forEach(button => {
       group.hidden = group.dataset.category !== category;
     });
 
+    animateMenuCategory(category);
+
     if (menuCategoryTitle) {
       menuCategoryTitle.textContent = category;
     }
   });
 });
+
+const initialCategory = Array.from(menuCategories).find(button =>
+  button.getAttribute("aria-pressed") === "true"
+)?.dataset.category;
+
+if (initialCategory) {
+  animateMenuCategory(initialCategory);
+}
 
 const oatMilkSpecials = document.getElementById("oat-milk-specials");
 
